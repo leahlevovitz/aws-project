@@ -1,12 +1,16 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common'; // אם את משתמשת ב-ngFor הישן
+import { RouterModule, Router, Event } from '@angular/router';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [RouterModule, CommonModule],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
-export class App {
-  protected readonly title = signal('my-aws-project');
-}
+export class App{
+  constructor(private router: Router) {
+    // Diagnostic: log router events to help trace why navigation goes to the list
+    this.router.events.subscribe((e: Event) => console.log('ROUTER EVENT ->', e));
+  }
+} 

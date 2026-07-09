@@ -1,0 +1,34 @@
+<div style="text-align:center; padding: 20px;">
+  <h1>חיפוש מוצרים לפי קטגוריה</h1>
+
+  <div style="margin-bottom: 20px;">
+    <input #catInput type="number" placeholder="הכנס מספר קטגוריה" style="padding: 5px;">
+    <button type="button" (click)="loadCategory(catInput.value)" style="margin-right: 10px; padding: 5px 15px;">חפש</button>
+  </div>
+
+  @if (products && products.length > 0) {
+  <table style="margin: 0 auto; width: 80%; border: 2px;">
+    <thead>
+      <tr>
+        <th>קוד מוצר</th>
+        <th>קוד קטגוריה</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of products; track p.product_id) {
+      <tr>
+        <td>{{ p.product_id }}</td>
+        <td>{{ p.category_id }}</td>
+        <td>
+          <button [routerLink]="['/product', p.category_id, p.product_id]">
+            צפה בפרטים
+          </button>
+        </td>
+      </tr> 
+      }
+    </tbody>
+  </table>
+  } @else {
+  <p>לא נמצאו מוצרים להצגה. נסי להזין מספר קטגוריה אחר .</p>
+  }
+</div>

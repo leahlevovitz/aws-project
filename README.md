@@ -1,59 +1,94 @@
-# MyAwsProject
+# My AWS Project
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.
+This project is a modern Angular application for browsing and exploring products through a clean and responsive user interface. The app supports category-based navigation and product detail views, while communicating with AWS Lambda endpoints to fetch product data dynamically.
 
-## Development server
+## Overview
 
-To start a local development server, run:
+The application provides a simple product catalog experience with:
 
-```bash
-ng serve
-```
+- Category-based product browsing
+- Product detail pages
+- Client-side routing for a smooth single-page experience
+- Integration with AWS Lambda for backend data retrieval
+- Deployment support for static hosting on Amazon S3
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tech Stack
 
-## Code scaffolding
+- Angular 21
+- TypeScript
+- RxJS
+- Angular Router
+- AWS Lambda
+- Amazon S3 deployment via AWS CLI and PowerShell
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Project Structure
 
-```bash
-ng generate component component-name
-```
+- src/app/ — main application components and routing
+- src/product-list-component/ — product listing view
+- src/product-detail/ — product detail view
+- deploy.ps1 — deployment script for publishing the app to S3
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Prerequisites
 
-```bash
-ng generate --help
-```
+Before running the project, make sure you have the following installed:
 
-## Building
+- Node.js (v20 or later)
+- npm (v10 or later)
+- Angular CLI (v21 or later)
+- AWS CLI configured with valid credentials for deployment
 
-To build the project run:
+## Installation
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Install the project dependencies:
 
 ```bash
-ng e2e
+npm install
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Running the Application
 
-## Additional Resources
+Start the development server:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm start
+```
+
+Then open your browser at:
+
+```text
+http://localhost:4200/
+```
+
+The app will automatically reload when source files are changed.
+
+## Building for Production
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+The compiled output will be generated in the dist/ directory.
+
+## Testing
+
+Run the unit tests:
+
+```bash
+npm test
+```
+
+## Deployment
+
+A deployment script is included in deploy.ps1. It builds the Angular app for production and uploads the contents to an Amazon S3 bucket.
+
+Before running it, update the bucket name in the script to match your AWS environment.
+
+```powershell
+./deploy.ps1
+```
+
+## Notes
+
+This project demonstrates a full-stack-style frontend architecture using Angular and cloud-based backend services, making it suitable for modern web applications and AWS-based hosting workflows.
