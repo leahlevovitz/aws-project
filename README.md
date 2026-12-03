@@ -1,4 +1,4 @@
-# My AWS Project
+# Serverless Product Catalog: Angular + AWS Lambda
 
 This project is a modern Angular application for browsing and exploring products through a clean and responsive user interface. The app supports category-based navigation and product detail views, while communicating with AWS Lambda endpoints to fetch product data dynamically.
 
@@ -89,6 +89,7 @@ Before running it, update the bucket name in the script to match your AWS enviro
 ./deploy.ps1
 ```
 
-## Notes
 
-This project demonstrates a full-stack-style frontend architecture using Angular and cloud-based backend services, making it suitable for modern web applications and AWS-based hosting workflows.
+## What I learned
+- A serverless setup: the Angular app is static files on S3 and the data comes from Lambda endpoints, so there is no server to run or maintain.
+- Scripting the build-and-upload in `deploy.ps1` made deployment one repeatable command instead of manual steps.
