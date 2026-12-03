@@ -89,7 +89,3 @@ Before running it, update the bucket name in the script to match your AWS enviro
 ./deploy.ps1
 ```
 
-
-## What I learned
-- A serverless setup: the Angular app is static files on S3 and the data comes from Lambda endpoints, so there is no server to run or maintain.
-- Scripting the build-and-upload in `deploy.ps1` made deployment one repeatable command instead of manual steps.
